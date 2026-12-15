@@ -201,6 +201,8 @@ document.addEventListener('click', async e => {
     else if (d.act === 'end') { if (confirm('End this campaign? Unused budget returns to your wallet.')) { await rpc('end_campaign', { p_cid: +d.id }); toast('Campaign ended.'); draw(); } }
     else if (d.act === 'dec') { await rpc('admin_decide', { p_sid: +d.id, p_decision: d.d, p_reason: $('#rs' + d.id).value }); toast(d.d === 'approve' ? 'Approved. Reward credited.' : 'Rejected.'); draw(); }
     else if (d.act === 'rc') { await rpc('resolve_complaint', { p_id: +d.id, p_status: $('#cs' + d.id).value, p_note: $('#cn' + d.id).value }); toast('Saved.'); draw(); }
+    else if (d.act === 'wcancel') { if (confirm('Cancel this withdrawal? The money returns to your balance.')) { await rpc('cancel_withdrawal', { p_id: +d.id }); toast('Withdrawal cancelled.'); draw(); } }
+else if (d.act === 'wset') { await rpc('set_withdrawal', { p_id: +d.id, p_status: $('#ws' + d.id).value, p_ref: $('#wr' + d.id).value }); toast('Saved.'); draw(); }  
     else if (d.act === 'sp') { await rpc('set_pricing', { p_type: d.id, p_price: +$('#pp' + d.id).value, p_reward: +$('#pr' + d.id).value }); S.pricing = {}; toast('Pricing saved.'); draw(); }
   } catch (err) { toast(err.message); }
 });

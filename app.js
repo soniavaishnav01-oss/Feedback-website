@@ -9,6 +9,8 @@ const toast = m => { const t = document.createElement('div'); t.className = 'toa
 const showErr = (m, id = 'err') => { const e = $('#' + id); if (e) { e.textContent = m; e.hidden = !m; } };
 const busy = async (b, fn) => { b.disabled = true; try { await fn(); } catch (e) { showErr(e.message); toast(e.message); } finally { b.disabled = false; } };
 const pill = s => `<span class="pill ${s === 'Approved' || s === 'Resolved' ? 'ok' : s === 'Rejected' ? 'er' : 'wn'}">${esc(s)}</span>`;
+const wpill = s => `<span class="pill ${s === 'Completed' ? 'ok' : ['Failed', 'Cancelled'].includes(s) ? 'er' : 'wn'}">${esc(s)}</span>`;
+const wdCard = a => `<div class="card tw" style="margin-top:16px"><h3>Withdrawals</h3><table><tr><th>Requested</th><th>Amount</th><th>To</th><th>Status</th><th>Reference</th><th></th></tr>${a.map(x => `<tr><td>${date(x.created)}</td><td>${inr(x.amount)}</td><td>${x.kind === 'upi' ? 'UPI' : 'Bank'}</td><td>${wpill(x.status)}</td><td>${esc(x.ref || '—')}</td><td>${x.status === 'Requested' ? `<button class="btn g sm" data-act="wcancel" data-id="${x.id}">Cancel</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="6">No withdrawals yet.</td></tr>'}</table></div>`;
 const errBox = '<div class="err" id="err" role="alert" hidden></div>';
 const inp = (id, label, type = 'text', x = '') => `<div><label for="${id}">${label}</label><input id="${id}" type="${type}" ${x}></div>`;
 

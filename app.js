@@ -78,8 +78,8 @@ ${S.tab === 'done' ? grid(mine.map(s => `<div class="card stack"><div class="row
 
   dash: async () => {
     const [cs, w, fs] = await Promise.all([rpc('my_campaigns'), rpc('wallet'), rpc('founder_stats')]);
-    return `<div class="row"><h2>Founder dashboard</h2><button class="btn" data-go="create">+ New campaign</button></div>${grid([[cs.filter(c => c.status === 'Live').length, 'Live campaigns'], [cs.reduce((n, c) => n + c.done, 0), 'Approved responses'], [inr(w.available), 'Wallet available'], [inr(w.reserved), 'Reserved'], [fs.pending, 'Pending review'], [fs.rejected, 'Rejected'], [inr(fs.spent), 'Spent on approved']].map(x => `<div class="card stat"><b>${x[0]}</b><span>${x[1]}</span></div>`), 'g4')}
-<div class="card tw" style="margin-top:20px"><table><tr><th>Campaign</th><th>Category</th><th>Status</th><th>Progress</th><th>Deadline</th><th></th></tr>${cs.map(c => `<tr><td><b>${esc(c.title)}</b></td><td>${CATS[c.type]?.n}</td><td>${pill(c.status === 'Live' ? 'Approved' : c.status).replace('Approved', c.status)}</td><td>${c.done}/${c.need}</td><td>${esc(c.deadline)}</td><td><button class="btn g sm" data-go="campaign" data-id="${c.id}">Open</button></td></tr>`).join('') || '<tr><td colspan="6">No campaigns yet.</td></tr>'}</table></div>`;
+    return `<div class="row"><h2>Founder dashboard</h2><div><button class="btn g" data-go="complaints">Complaints</button> <button class="btn" data-go="create">+ New campaign</button></div></div>${grid([[cs.filter(c => c.status === 'Live').length, 'Live campaigns'], [cs.reduce((n, c) => n + c.done, 0), 'Approved responses'], [inr(w.available), 'Wallet available'], [inr(w.reserved), 'Reserved'], [fs.pending, 'Pending review'], [fs.rejected, 'Rejected'], [inr(fs.spent), 'Spent on approved']].map(x => `<div class="card stat"><b>${x[0]}</b><span>${x[1]}</span></div>`), 'g4')}
+<div class="card tw" style="margin-top:20px"><table><tr><th>Campaign</th><th>Category</th><th>Status</th><th>Progress</th><th>Deadline</th><th></th></tr>${cs.map(c => `<tr><td><b>${esc(c.title)}</b></td><td>${CATS[c.type]?.n}</td><td>${pill(c.status)}</td><td>${c.done}/${c.need}</td><td>${esc(c.deadline)}</td><td><button class="btn g sm" data-go="campaign" data-id="${c.id}">Open</button></td></tr>`).join('') || '<tr><td colspan="6">No campaigns yet.</td></tr>'}</table></div>`;
   },
 
   create: async () => {
@@ -105,7 +105,10 @@ ${c.launch !== 'yes' ? `<div class="note"><b>Your product is not public yet. Ple
 ${d.feedback.map(f => `<div class="card stack" style="margin-bottom:12px"><div class="row"><b>${esc(f.who)}</b><span class="ex">${date(f.at)}</span></div>${d.questions.map((q, i) => `<div class="fb"><div class="ex">${esc(q.q)}</div><p>${esc(f.answers[i] || '—')}</p></div>`).join('')}
 ${f.complaint ? `<p>Complaint: ${pill(f.complaint)}</p>` : f.can ? `<details><summary>Raise a complaint (until ${date(f.until)})</summary><form class="stack" data-form="complaint" data-id="${f.sid}"><select id="cr${f.sid}">${REASONS.map(r => `<option>${r}</option>`).join('')}</select><textarea id="cd${f.sid}" placeholder="Describe the issue"></textarea><button class="btn sm">Submit complaint</button></form></details>` : '<p class="ex">Complaint window closed.</p>'}</div>`).join('') || '<p class="mu">No approved feedback yet.</p>'}`;
   },
-
+complaints: async () => {
+    const k = await rpc('my_complaints');
+    return `<a data-go="dash">← Dashboard</a><h2 style="margin:8px 0 16px">Your complaints</h2><div class="grid">${k.map(x => `<div class="card stack"><div class="row"><b>${esc(x.title)}</b>${pill(x.status)}</div><p class="ex">${date(x.at)} · ${esc(x.reason)}</p>${x.outcome ? `<p class="mu">Outcome: ${esc(x.outcome)}</p>` : '<p class="ex">Our team is reviewing this.</p>'}</div>`).join('') || '<p class="mu">No complaints filed.</p>'}</div>`;
+  },
   admin: async () => {
     const T = S.at, tabs = [['q', 'Review queue'], ['c', 'Complaints'], ['p', 'Pricing'], ['l', 'Audit log'], ['w', 'Withdrawals']], qa = (qs, as) => qs.map((x, i) => `<div class="fb"><div class="ex">${esc(x.q)}</div><p>${esc(as[i] || '—')}</p></div>`).join('');
     let body = '';

@@ -12,6 +12,7 @@ const pill = s => `<span class="pill ${s === 'Approved' || s === 'Resolved' ? 'o
 const wpill = s => `<span class="pill ${s === 'Completed' ? 'ok' : ['Failed', 'Cancelled'].includes(s) ? 'er' : 'wn'}">${esc(s)}</span>`;
 const wdCard = a => `<div class="card tw" style="margin-top:16px"><h3>Withdrawals</h3><table><tr><th>Requested</th><th>Amount</th><th>To</th><th>Status</th><th>Reference</th><th></th></tr>${a.map(x => `<tr><td>${date(x.created)}</td><td>${inr(x.amount)}</td><td>${x.kind === 'upi' ? 'UPI' : 'Bank'}</td><td>${wpill(x.status)}</td><td>${esc(x.ref || '—')}</td><td>${x.status === 'Requested' ? `<button class="btn g sm" data-act="wcancel" data-id="${x.id}">Cancel</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="6">No withdrawals yet.</td></tr>'}</table></div>`;
 const errBox = '<div class="err" id="err" role="alert" hidden></div>';
+const amt = n => `<span class="${n > 0 ? 'in' : n < 0 ? 'out' : ''}">${n > 0 ? '+' : ''}${inr(n)}</span>`;
 const inp = (id, label, type = 'text', x = '') => `<div><label for="${id}">${label}</label><input id="${id}" type="${type}" ${x}></div>`;
 
 /* routing */

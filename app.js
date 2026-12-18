@@ -77,8 +77,8 @@ ${S.tab === 'done' ? grid(mine.map(s => `<div class="card stack"><div class="row
   },
 
   dash: async () => {
-    const [cs, w] = await Promise.all([rpc('my_campaigns'), rpc('wallet')]);
-    return `<div class="row"><h2>Founder dashboard</h2><button class="btn" data-go="create">+ New campaign</button></div>${grid([[cs.filter(c => c.status === 'Live').length, 'Live campaigns'], [cs.reduce((n, c) => n + c.done, 0), 'Approved responses'], [inr(w.available), 'Wallet available'], [inr(w.reserved), 'Reserved']].map(x => `<div class="card stat"><b>${x[0]}</b><span>${x[1]}</span></div>`), 'g4')}
+    const [cs, w, fs] = await Promise.all([rpc('my_campaigns'), rpc('wallet'), rpc('founder_stats')]);
+    return `<div class="row"><h2>Founder dashboard</h2><button class="btn" data-go="create">+ New campaign</button></div>${grid([[cs.filter(c => c.status === 'Live').length, 'Live campaigns'], [cs.reduce((n, c) => n + c.done, 0), 'Approved responses'], [inr(w.available), 'Wallet available'], [inr(w.reserved), 'Reserved'], [fs.pending, 'Pending review'], [fs.rejected, 'Rejected'], [inr(fs.spent), 'Spent on approved']].map(x => `<div class="card stat"><b>${x[0]}</b><span>${x[1]}</span></div>`), 'g4')}
 <div class="card tw" style="margin-top:20px"><table><tr><th>Campaign</th><th>Category</th><th>Status</th><th>Progress</th><th>Deadline</th><th></th></tr>${cs.map(c => `<tr><td><b>${esc(c.title)}</b></td><td>${CATS[c.type]?.n}</td><td>${pill(c.status === 'Live' ? 'Approved' : c.status).replace('Approved', c.status)}</td><td>${c.done}/${c.need}</td><td>${esc(c.deadline)}</td><td><button class="btn g sm" data-go="campaign" data-id="${c.id}">Open</button></td></tr>`).join('') || '<tr><td colspan="6">No campaigns yet.</td></tr>'}</table></div>`;
   },
 

@@ -60,3 +60,4 @@ main h2+.row,.row>h2{margin-bottom:0}
 .prow{display:grid;grid-template-columns:minmax(150px,1fr) 110px 110px auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}
 .prow input{width:100%}
 @media(max-width:600px){.prow{grid-template-columns:1fr 1fr}.prow b{grid-column:1/-1}}
+.in{color:var(--ok);font-weight:600}.out{color:var(--er);font-weight:600}

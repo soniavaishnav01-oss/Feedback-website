@@ -51,3 +51,12 @@ nav .icon-btn{position:relative;display:inline-grid;place-items:center;width:38p
 .ft h4{margin:0 0 10px;font:600 12px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--mu)}.ft a{display:block;padding:4px 0;color:var(--tx);font-weight:400}.ft a:hover{color:var(--ac)}.ft .logo{display:inline-block;margin:0 0 8px;font-weight:600}
 .ft-brand p{color:var(--mu);max-width:280px;font-size:14px}.ft-bar{max-width:1060px;margin:36px auto 0;padding:18px 0;border-top:1px solid var(--bd);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mu)}
 @media(max-width:700px){.ft-in{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}}
+
+/* layout fixes */
+main h2+.row,.row>h2{margin-bottom:0}
+.row{row-gap:10px}
+.grid.g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:16px}
+.stat{min-width:0}
+.prow{display:grid;grid-template-columns:minmax(150px,1fr) 110px 110px auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}
+.prow input{width:100%}
+@media(max-width:600px){.prow{grid-template-columns:1fr 1fr}.prow b{grid-column:1/-1}}

@@ -61,3 +61,18 @@ main h2+.row,.row>h2{margin-bottom:0}
 .prow input{width:100%}
 @media(max-width:600px){.prow{grid-template-columns:1fr 1fr}.prow b{grid-column:1/-1}}
 .in{color:var(--ok);font-weight:600}.out{color:var(--er);font-weight:600}
+
+/* mobile fixes */
+.side>*,.grid>*,.card{min-width:0}
+.side>div{overflow-x:hidden}
+.tw{max-width:100%}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+@media(max-width:700px){
+  .side aside{display:flex;gap:6px;overflow-x:auto;padding:10px}
+  .side aside b{display:none}
+  .side aside a{white-space:nowrap;flex:none}
+  nav{gap:4px;padding:10px 12px}
+  nav .logo{font-size:1.15rem}
+  .tabs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+  .tabs button{white-space:nowrap;flex:none}
+}

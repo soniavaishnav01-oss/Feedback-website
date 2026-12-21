@@ -76,3 +76,13 @@ main h2+.row,.row>h2{margin-bottom:0}
   .tabs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
   .tabs button{white-space:nowrap;flex:none}
 }
+/* brand colours */
+:root{--bg:#D3E4D6;--card:#fff;--tx:#17302a;--mu:#4a5f57;--bd:#b9cfc0;--ac:#2A6F5F;--ac2:#F2D7BE;--ok:#1f5547;--okb:#F2D7BE;--wn:#8a4b0f;--wnb:#F2D7BE;color-scheme:light}
+.pill{color:#1f5547}
+.btn{background:#2A6F5F}.btn.g{background:transparent;color:var(--tx)}.btn.r{background:var(--er)}
+nav a.on,nav a:hover,.menu a:hover,.mhead{background:#F2D7BE;color:#1f5547}
+.side aside a.on,.seg button.on,.opt.on{background:#F2D7BE;color:#1f5547;border-color:#2A6F5F}
+.eyebrow,a{color:#2A6F5F}
+.facts{background:#F2D7BE33;border-radius:14px;padding:22px}
+.hero h1{color:#17302a}
+.ft{background:#fff}

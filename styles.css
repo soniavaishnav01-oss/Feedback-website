@@ -95,3 +95,4 @@ nav a.on,nav a:hover,.menu a:hover,.mhead{background:#F2D7BE;color:#1f5547}
 .cat:hover .arr{transform:translateX(8px)}
 @media(max-width:900px){.cats{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.cats{grid-template-columns:1fr}}
+:root{--bg:#fff;--bd:#dfe6e1}

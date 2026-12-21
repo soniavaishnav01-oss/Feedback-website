@@ -86,3 +86,12 @@ nav a.on,nav a:hover,.menu a:hover,.mhead{background:#F2D7BE;color:#1f5547}
 .facts{background:#F2D7BE33;border-radius:14px;padding:22px}
 .hero h1{color:#17302a}
 .ft{background:#fff}
+.cats{grid-template-columns:repeat(3,1fr)}
+.cat{position:relative;overflow:hidden;isolation:isolate;cursor:pointer;padding-bottom:48px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.cat::before{content:'';position:absolute;inset:0;background:#bfe0c9;transform:translateY(100%);transition:transform .4s ease;z-index:-1}
+.cat:hover{transform:translateY(-4px);box-shadow:0 18px 30px -18px rgba(42,111,95,.55);border-color:#2A6F5F}
+.cat:hover::before{transform:translateY(0)}
+.cat .arr{position:absolute;right:20px;bottom:14px;font-size:1.4rem;color:#2A6F5F;transition:transform .3s}
+.cat:hover .arr{transform:translateX(8px)}
+@media(max-width:900px){.cats{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.cats{grid-template-columns:1fr}}

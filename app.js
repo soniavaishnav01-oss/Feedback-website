@@ -1,4 +1,5 @@
 'use strict';
+if (typeof sb === 'undefined') { document.addEventListener('DOMContentLoaded', () => { const a = document.querySelector('#app'); if (a) a.innerHTML = '<div class="err">Loopback could not load. Please check your internet connection and refresh the page.</div>'; }); throw new Error('Supabase failed to load'); }
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const inr = n => '₹' + (Number(n) || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 }); 

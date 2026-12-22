@@ -106,3 +106,12 @@ nav a.on,nav a:hover,.menu a:hover,.mhead{background:#e1efe8;color:#1f5547}
 /* blurred green circle that follows the mouse */
 .cat::before{content:'';position:absolute;inset:auto;width:280px;height:280px;border-radius:50%;background:#2A6F5F;filter:blur(55px);opacity:0;left:var(--mx,50%);top:var(--my,100%);transform:translate(-50%,-50%) scale(.3);transition:opacity .4s,transform .6s ease,left .2s ease-out,top .2s ease-out;z-index:-1}
 .cat:hover::before{opacity:.25;transform:translate(-50%,-50%) scale(1)}
+.tl{display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:start}
+.tl aside{position:sticky;top:80px}
+.tl aside h4{margin:0 0 8px;font:600 12px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--mu)}
+.tl aside .stack>*+*{margin-top:18px}
+.empty{text-align:center;padding:48px 20px;border:1px dashed var(--bd);border-radius:14px;background:#f1f8f4}
+.empty .ico{font-size:2.2rem}
+.empty h3{margin:10px 0 6px}
+.empty p{max-width:420px;margin:0 auto 16px}
+@media(max-width:800px){.tl{grid-template-columns:1fr}.tl aside{position:static}}

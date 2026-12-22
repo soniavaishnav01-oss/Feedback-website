@@ -25,7 +25,7 @@ async function draw() {
   if (need && !S.user) { S.next = location.hash.slice(1); return go('login'); }
   if (need && !need.includes(S.user.role)) return go(HOME[S.user.role]);
   if (['login', 'signup'].includes(v) && S.user) return go(HOME[S.user.role]);
-  if (S.user?.role === 'c' && ROLE[v] && v !== 'onboard' && !S.user.profile?.status) return go('onboard');
+  if (S.user?.role === 'c' && ROLE[v] && v !== 'onboard' && !(S.user.profile?.status && S.user.profile?.nda)) return go('onboard');
   if (S.user) { const [n, w] = await Promise.all([sb.from('notifications').select('id', { count: 'exact', head: true }).eq('read', false), rpc('wallet').catch(() => null)]); S.unread = n.count || 0; S.bal = w?.available || 0; }
   nav(v); $('#app').innerHTML = '<p class="mu">Loading…</p>';
   try { $('#app').innerHTML = await V[v](id); } catch (e) { $('#app').innerHTML = `<div class="err">${esc(e.message)}</div>`; }

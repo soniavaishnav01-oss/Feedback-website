@@ -194,7 +194,7 @@ const F = {
     if (error) throw new Error(error.message);
     if (!data.session) { toast('Check your email to confirm your account, then log in.'); return go('login'); } await enter();
   },
-    async onboard() { const nm = $('#sig').value.trim(); if (nm.length < 2) throw new Error('Type your full name to sign.'); if (!$('#conf').checked) throw new Error('Please tick the box to accept the agreement.'); const r = await rpc('save_onboarding', { p_status: S.ost, p_inds: S.oinds, p_name: nm, p_agree: true }); S.user.profile = { ...S.user.profile, status: r.status, inds: r.inds, nda: r.nda }; S.ostep = 1; S.ost = undefined; toast('Agreement signed.'); go(S.user.profile.age ? 'tasks' : 'profile'); },
+      async onboard() { const nm = $('#sig').value.trim(); if (nm.length < 2) throw new Error('Type your full name to sign.'); if (!$('#conf').checked) throw new Error('Please tick the box to accept the agreement.'); await rpc('save_onboarding', { p_status: S.ost, p_inds: S.oinds, p_name: nm, p_agree: true }); S.user = await me(); S.ostep = 1; S.ost = undefined; S.oinds = undefined; toast('Agreement signed.'); go(S.user.profile.age ? 'tasks' : 'profile'); },
   async profile() { S.user.name = await rpc('update_name', { p_name: $('#dn').value }); S.user.profile = await rpc('save_profile', { p_age: $('#age').value, p_loc: $('#loc').value, p_prof: $('#prof').value, p_int: $('#int').value }); toast('Profile saved.'); go('tasks'); },
   async submit(f) { await rpc('submit_task', { p_cid: +f.dataset.id, p_answers: $$('.ans').map(x => x.value) }); S.tab = 'done'; S.cache = {}; toast('Submitted for review.'); go('tasks'); },
   async topup() { await rpc('topup', { p_amount: +$('#amt').value }); toast('Money added (test).'); draw(); },

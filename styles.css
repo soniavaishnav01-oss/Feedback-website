@@ -96,3 +96,13 @@ nav a.on,nav a:hover,.menu a:hover,.mhead{background:#F2D7BE;color:#1f5547}
 @media(max-width:900px){.cats{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.cats{grid-template-columns:1fr}}
 :root{--bg:#fff;--bd:#dfe6e1}
+/* all-green theme, no cream */
+:root{--ac:#2A6F5F;--ac2:#e1efe8;--ok:#1f5547;--okb:#e1efe8;--wn:#1f5547;--wnb:#e1efe8}
+nav a.on,nav a:hover,.menu a:hover,.mhead{background:#e1efe8;color:#1f5547}
+.side aside a.on,.seg button.on,.opt.on{background:#e1efe8;color:#1f5547;border-color:#2A6F5F}
+.facts{background:#f1f8f4}
+.pill{background:#e1efe8;color:#1f5547}
+.pill.er{background:var(--erb);color:var(--er)}
+/* blurred green circle that follows the mouse */
+.cat::before{content:'';position:absolute;inset:auto;width:280px;height:280px;border-radius:50%;background:#2A6F5F;filter:blur(55px);opacity:0;left:var(--mx,50%);top:var(--my,100%);transform:translate(-50%,-50%) scale(.3);transition:opacity .4s,transform .6s ease,left .2s ease-out,top .2s ease-out;z-index:-1}
+.cat:hover::before{opacity:.25;transform:translate(-50%,-50%) scale(1)}

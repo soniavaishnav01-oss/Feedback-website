@@ -245,5 +245,6 @@ else if (d.act === 'wset') { await rpc('set_withdrawal', { p_id: +d.id, p_status
 else if (d.act === 'sp') { await rpc('set_pricing', { p_type: d.id, p_price: +$('#pp' + d.id).value, p_reward: +$('#pr' + d.id).value }); S.pricing = {}; toast('Pricing saved.'); draw(); }
   } catch (err) { toast(err.message); }
 });
+document.addEventListener('mousemove', e => { const c = e.target.closest && e.target.closest('.cat'); if (c) { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); } });
 addEventListener('hashchange', draw);
 draw();

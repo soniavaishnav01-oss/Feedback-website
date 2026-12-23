@@ -115,3 +115,12 @@ nav a.on,nav a:hover,.menu a:hover,.mhead{background:#e1efe8;color:#1f5547}
 .empty h3{margin:10px 0 6px}
 .empty p{max-width:420px;margin:0 auto}
 @media(max-width:800px){.tl{grid-template-columns:1fr}.tl aside{position:static}}
+.hero2{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;max-width:none}
+.hg{position:relative;display:grid;gap:14px;padding:26px;border-radius:26px;background:radial-gradient(circle at 25% 15%,#cfe6da,#f1f8f4 70%)}
+.hg::before{content:'';position:absolute;left:44px;top:60px;bottom:60px;width:2px;background:repeating-linear-gradient(#2A6F5F 0 6px,transparent 6px 12px);opacity:.35}
+.hc{position:relative;background:#fff;border:1px solid var(--bd);border-radius:14px;padding:14px 16px;box-shadow:0 12px 24px -16px rgba(42,111,95,.45);animation:fl 6s ease-in-out infinite}
+.hc p{margin:4px 0;font-size:14px}.hc .hl{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#2A6F5F;margin-bottom:4px}
+.hc b{font-size:1.05rem}.stars{color:#2A6F5F;letter-spacing:2px}
+.c2,.c4{margin-left:32px}.c2{animation-delay:-1.5s}.c3{animation-delay:-3s}.c4{animation-delay:-4.5s}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(max-width:860px){.hero2{grid-template-columns:1fr;gap:28px}.c2,.c4{margin-left:12px}}

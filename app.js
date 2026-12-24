@@ -269,8 +269,7 @@ document.addEventListener('keydown', e => { if (e.target.id === 'tfq' && e.key =
 const BRAND = 'Loopback';
 { const f = document.createElement('footer'); f.className = 'zf';
   const col = (h, a) => `<div><h4>${h}</h4>${a.map(x => `<a data-go="${x[0]}">${x[1]}</a>`).join('')}</div>`;
-  f.innerHTML = `<div class="zb">${Array.from({ length: 16 }, ... ).join('')}</div>
-<div class="zf-in"><div class="zf-brand"><b>${BRAND}</b><p>Honest feedback from real people. Better products for everyone.</p><a class="zf-cta" data-go="contact">Contact us <span>↗</span></a></div>
+  f.innerHTML = `<div class="zf-in"><div class="zf-brand"><b>${BRAND}</b><p>Honest feedback from real people. Better products for everyone.</p><a class="zf-cta" data-go="contact">Contact us <span>↗</span></a></div>
 ${col('Product', [['signup', 'Create a campaign'], ['signup', 'Start earning'], ['how', 'How it works']])}${col('Company', [['home', 'Home'], ['about', 'About'], ['contact', 'Contact']])}${col('Legal', [['privacy', 'Privacy policy'], ['terms', 'Terms'], ['payments', 'Payments'], ['refunds', 'Refunds'], ['disputes', 'Disputes'], ['guidelines', 'Guidelines']])}</div>
 <div class="zf-bar"><span>© 2026 ${BRAND}. Built for busy founders.</span><span>Payments are in test mode</span></div><div class="zf-big" aria-hidden="true">${BRAND}</div>`;
   document.body.append(f); }

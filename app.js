@@ -152,6 +152,14 @@ const FAQ = `<div class="sec"><h2>Questions, answered</h2><div class="grid g2"><
 ['What if I do not get enough feedback?', 'Once the deadline has ended, the budget for the responses you did not receive returns to your wallet and you can withdraw it. You pay only for what was approved.'],
 ].map(x => `<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('')}</div></div></div>`;
 V.home = () => homePage().replace(/<div class="sec"><h2>Questions, answered<\/h2>[\s\S]*?(?=<section class="hero" style="text-align:center)/, () => FAQ);
+const TRUST = `<div class="sec"><div class="tr"><div class="tr-l"><div class="eyebrow">Process</div><h2>A clear, human review</h2><p class="mu">Nothing reaches a founder, and nothing earns a reward, without a person checking it first.</p><div class="tr-steps">${['Submitted', 'Reviewed', 'Decided', 'Delivered'].map((x, i) => `<div class="ps ${i ? '' : 'on'}"><small>STEP 0${i + 1}</small><b>${x}</b></div>`).join('')}</div></div><div class="tr-r">${[
+['📝', 'Submitted', 'Takes a few minutes', 'A contributor completes the task.', 'They try the product and answer the founder’s questions.', 'Every answer is saved with the task and the time.'],
+['🔍', 'Reviewed', 'By our team', 'A person reads every submission.', 'We check it is relevant, complete, specific and honest.', 'Copied or careless answers are caught before anyone is paid.'],
+['✅', 'Decided', 'Always with a reason', 'Approved, or rejected with a clear reason.', 'Rejected contributors can fix the problem and resubmit, up to 2 attempts.', 'Fair decisions, recorded in an audit log.'],
+['📬', 'Delivered', '7-day complaint window', 'Only approved feedback reaches the founder.', 'Founders can report a problem within 7 days of approval.', 'Founders pay only for approved responses.']
+].map(x => `<div class="pc"><div class="pc-h"><div class="pc-i">${x[0]}</div><span class="pc-t">${x[2]}</span></div><h3>${x[1]}</h3><p class="mu">${x[3]} ${x[4]}</p><hr><div class="pc-ok">✓ ${x[5]}</div></div>`).join('')}</div></div></div>`;
+const H2 = V.home; V.home = () => H2().replace(/<div class="sec"><h2>Why you can trust the process<\/h2>[\s\S]*?contributors are treated fairly\.<\/p><\/div>/, () => TRUST);
+addEventListener('scroll', () => { const c = [...document.querySelectorAll('.pc')], s = [...document.querySelectorAll('.ps')]; if (!c.length || c.length !== s.length) return; let k = 0, best = 1e9; c.forEach((e, i) => { const d = Math.abs(e.getBoundingClientRect().top + e.offsetHeight / 2 - innerHeight / 2); if (d < best) { best = d; k = i; } }); s.forEach((e, i) => e.classList.toggle('on', i <= k)); }, { passive: true });
 S.tf = { q: '', type: '', sort: '', min: '' };
 const tfilter = l => { const f = S.tf, q = f.q.toLowerCase(); let r = l.filter(c => (!f.type || c.type === f.type) && (!q || (c.title + ' ' + c.descr).toLowerCase().includes(q)) && (!f.min || c.reward >= +f.min)); if (f.sort === 'r') r.sort((a, b) => b.reward - a.reward); if (f.sort === 'd') r.sort((a, b) => String(a.deadline).localeCompare(String(b.deadline))); return r; };
 const emptyTasks = filtered => filtered ? `<div class="empty"><div class="ico">🔎</div><h3>No tasks match these filters</h3><p class="mu">Try a different type or a lower reward.</p><button class="btn g" data-act="tfclear">Clear filters</button></div>` : `<div class="empty"><div class="ico">🌱</div><h3>You’re all caught up</h3><p class="mu">New tasks appear here as founders launch campaigns. We’ll send a notification when one matches your profile, so check back soon.</p></div>`;
@@ -258,5 +266,13 @@ document.addEventListener('click', async e => {
 document.addEventListener('mousemove', e => { const c = e.target.closest && e.target.closest('.cat'); if (c) { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); } });
 document.addEventListener('change', e => { const i = e.target.id; if (i === 'tft') S.tf.type = e.target.value; else if (i === 'tfs') S.tf.sort = e.target.value; else if (i === 'tfm') S.tf.min = e.target.value; else return; draw(); });
 document.addEventListener('keydown', e => { if (e.target.id === 'tfq' && e.key === 'Enter') { S.tf.q = e.target.value; draw(); } });
+const BRAND = 'Loopback';
+{ const f = document.createElement('footer'); f.className = 'zf';
+  const col = (h, a) => `<div><h4>${h}</h4>${a.map(x => `<a data-go="${x[0]}">${x[1]}</a>`).join('')}</div>`;
+  f.innerHTML = `<div class="zb">${Array.from({ length: 16 }, (_, i) => `<span style="--l:${(i * 6.4 + (i % 3) * 2).toFixed(1)}%;--s:${10 + (i * 7) % 26}px;--d:${7 + (i * 3) % 6}s;--w:${-(i * 1.7).toFixed(1)}s"></span>`).join('')}</div>
+<div class="zf-in"><div class="zf-brand"><b>${BRAND}</b><p>Honest feedback from real people. Better products for everyone.</p><a class="zf-cta" data-go="contact">Contact us <span>↗</span></a></div>
+${col('Product', [['signup', 'Create a campaign'], ['signup', 'Start earning'], ['how', 'How it works']])}${col('Company', [['home', 'Home'], ['about', 'About'], ['contact', 'Contact']])}${col('Legal', [['privacy', 'Privacy policy'], ['terms', 'Terms'], ['payments', 'Payments'], ['refunds', 'Refunds'], ['disputes', 'Disputes'], ['guidelines', 'Guidelines']])}</div>
+<div class="zf-bar"><span>© 2026 ${BRAND}. Built for busy founders.</span><span>Payments are in test mode</span></div><div class="zf-big" aria-hidden="true">${BRAND}</div>`;
+  document.body.append(f); }
 addEventListener('hashchange', draw);
 draw();

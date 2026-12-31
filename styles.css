@@ -240,3 +240,11 @@ select[multiple]{background-image:none;padding-right:12px}
   .avatar{width:34px;height:34px;flex:none}
   .menu{position:fixed;right:12px;left:auto;top:62px}
 }
+.dstrip{display:grid;grid-template-columns:repeat(4,1fr);padding:0}
+.ds{padding:20px 22px;border-right:1px solid var(--bd)}
+.ds:last-child{border-right:0}
+.ds b{display:block;font:500 1.9rem var(--serif)}
+.ds span{font-size:13px;color:var(--mu)}
+.bar{height:8px;background:#e6efe9;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:#2A6F5F;border-radius:9px}
+@media(max-width:700px){.dstrip{grid-template-columns:1fr 1fr}.ds:nth-child(2){border-right:0}.ds:nth-child(-n+2){border-bottom:1px solid var(--bd)}}

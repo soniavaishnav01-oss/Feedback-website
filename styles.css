@@ -248,3 +248,6 @@ select[multiple]{background-image:none;padding-right:12px}
 .bar{height:8px;background:#e6efe9;border-radius:9px;overflow:hidden}
 .bar i{display:block;height:100%;background:#2A6F5F;border-radius:9px}
 @media(max-width:700px){.dstrip{grid-template-columns:1fr 1fr}.ds:nth-child(2){border-right:0}.ds:nth-child(-n+2){border-bottom:1px solid var(--bd)}}
+.tx{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--bd)}
+.tx:last-child{border-bottom:0}
+.tx .in,.tx .out{font-size:1.05rem;white-space:nowrap}
